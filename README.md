@@ -140,6 +140,25 @@
     }
     .full{ grid-column: 1 / -1; }
 
+    .note{
+      padding: 12px 16px 16px;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .note b{ color: var(--text); }
+    .note .pill{
+      display:inline-block;
+      padding:2px 8px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      font-weight:700;
+      font-size: 12px;
+      margin: 0 2px;
+    }
+
     .row{
       display:flex;
       gap:10px;
@@ -164,6 +183,10 @@
       background: rgba(255,255,255,.06);
     }
     button.secondary:hover{ background: rgba(255,255,255,.10); }
+    button:disabled{
+      opacity:.6;
+      cursor:not-allowed;
+    }
 
     .status{
       padding: 12px 16px;
@@ -173,20 +196,6 @@
     }
     .status.ok{ display:block; color: var(--ok); }
     .status.err{ display:block; color: var(--danger); }
-
-    .note{
-      padding: 12px 16px 16px;
-      color: var(--muted);
-      font-size: 12.5px;
-      line-height: 1.45;
-    }
-    .note code{
-      background: rgba(255,255,255,.06);
-      padding:2px 6px;
-      border-radius: 8px;
-      border: 1px solid rgba(255,255,255,.10);
-      color: var(--text);
-    }
   </style>
 </head>
 
@@ -213,7 +222,7 @@
     <div class="card">
       <div class="cardHead">
         <h2>Submit an Appeal</h2>
-        <div class="hint">Fill in every field, then press <b>Send Appeal</b>.</div>
+        <div class="hint">Complete all fields, then press <b>Send Appeal</b>.</div>
       </div>
 
       <form id="appealForm">
@@ -248,13 +257,14 @@
 
           <div class="full">
             <label for="reason">Reason for this</label>
-            <textarea id="reason" name="reason" placeholder="Explain what happened, why you’re appealing, and any evidence/context." required></textarea>
+            <textarea id="reason" name="reason" placeholder="Explain what happened, why you’re appealing, and any context/evidence." required></textarea>
           </div>
         </div>
 
         <div class="note">
-    yet again just to make sure you fully understand the guidelines of this appeal, please don't get your hopes up and assume that this will be accepted it's a 50/50 Depending on the Severity the situation.
-  also Please remember that you can only submit an appeal every **2 Hours**, as it pings all staff.
+          <b>Please read before submitting:</b><br>
+          • Appeals are <span class="pill">not guaranteed</span> — outcomes depend on the severity and evidence provided.<br>
+          • You may submit <span class="pill">one appeal every 2 hours</span>. Each submission pings staff, so repeated spam may lead to further action.
         </div>
 
         <div class="row">
@@ -271,6 +281,7 @@
   <script>
     // === CONFIG ===
     const WEBHOOK_URL = "https://discord.com/api/webhooks/1478886275514761307/bTr9yfDxa8CE5gICErzYqujGPEonFbz1B4MMjQEYUfnwJzIn2gW-mHjg5Z1yWbo8nRp_";
+    const PING_ROLE_ID = "1478881911412883557";
 
     const form = document.getElementById("appealForm");
     const sendBtn = document.getElementById("sendBtn");
@@ -300,7 +311,6 @@
       statusOk.style.display = "none";
       statusErr.style.display = "none";
 
-      // Basic validation (Discord ID should be digits)
       const username = document.getElementById("username").value.trim();
       const discordId = document.getElementById("discordId").value.trim();
       const type = document.getElementById("type").value.trim();
@@ -312,18 +322,19 @@
         return;
       }
 
-      // Disable button while sending
       sendBtn.disabled = true;
       sendBtn.textContent = "Sending...";
 
-      const now = new Date();
-      const submittedAt = now.toISOString();
+      const submittedAt = new Date().toISOString();
 
-      // Discord webhook payload (embeds)
+      // Webhook payload (adds role ping via `content`)
       const payload = {
+        content: `<@&${PING_ROLE_ID}>`,
         username: "UKWL Appeals",
-        // You can add an avatar_url if you want:
-        // avatar_url: "https://example.com/icon.png",
+        allowed_mentions: {
+          parse: [],
+          roles: [PING_ROLE_ID]
+        },
         embeds: [
           {
             title: "New Appeal Submitted",
@@ -334,7 +345,11 @@
               { name: "Discord ID", value: discordId || "N/A", inline: true },
               { name: "Type", value: type || "N/A", inline: true },
               { name: "Who gave it?", value: who || "N/A", inline: true },
-              { name: "Reason", value: reason ? (reason.length > 1024 ? reason.slice(0, 1021) + "..." : reason) : "N/A", inline: false },
+              {
+                name: "Reason",
+                value: reason ? (reason.length > 1024 ? reason.slice(0, 1021) + "..." : reason) : "N/A",
+                inline: false
+              }
             ],
             footer: { text: "UKWL • UK West London RP" },
             timestamp: submittedAt
@@ -349,7 +364,6 @@
           body: JSON.stringify(payload)
         });
 
-        // Discord webhooks often return 204 No Content on success
         if(res.ok){
           showOk("✅ Appeal sent successfully. You may now close this page.");
           form.reset();

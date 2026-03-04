@@ -253,9 +253,8 @@
         </div>
 
         <div class="note">
-          ⚠️ <b>Important:</b> Putting a Discord webhook URL directly in a public website can let others spam it if they view your page source.
-          For best security, send the form to your own backend (proxy) and have the backend call the webhook.
-          This page sends directly to the webhook for convenience.
+    yet again just to make sure you fully understand the guidelines of this appeal, please don't get your hopes up and assume that this will be accepted it's a 50/50 Depending on the Severity the situation.
+  also Please remember that you can only submit an appeal every **2 Hours**, as it pings all staff.
         </div>
 
         <div class="row">

@@ -280,7 +280,7 @@
 
   <script>
     // === CONFIG ===
-    const WEBHOOK_URL = "https://discord.com/api/webhooks/1479947832357158992/d58IEcSFf-2C68Edg7_nDho-sOjj-1A1aCYZI5_Y9Xw6cju-qrKGaO-M8Egs03QDaYHR";
+    const WEBHOOK_URL = "https://discord.com/api/webhooks/1479947832357158992/d58IEcSFf-2C68Edg7_nDho-sOjj-1A1aCYZI5_Y9Xw6cju-qrKGaO-M8Egs03QDaYHR_";
     const PING_ROLE_ID = "<@&1479946861816053901>";
 
     const form = document.getElementById("appealForm");

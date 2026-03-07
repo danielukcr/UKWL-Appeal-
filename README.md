@@ -1,4 +1,4 @@
-
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
@@ -32,7 +32,6 @@
       padding: 28px 18px 40px;
     }
 
-    /* Header / Branding */
     .brand{
       background: var(--panel);
       border: 1px solid var(--border);
@@ -45,6 +44,8 @@
       width:100%;
       display:block;
       background:#0b1226;
+      max-height: 240px;
+      object-fit: cover;
     }
     .brandBar{
       display:flex;
@@ -79,7 +80,6 @@
       color: var(--muted);
     }
 
-    /* Card */
     .card{
       background: var(--panel);
       border: 1px solid var(--border);
@@ -133,7 +133,9 @@
       outline:none;
       font-size: 14px;
     }
-    input::placeholder, textarea::placeholder{ color: rgba(229,231,235,.55); }
+    input::placeholder, textarea::placeholder{
+      color: rgba(229,231,235,.55);
+    }
     textarea{
       min-height: 110px;
       resize: vertical;
@@ -202,13 +204,16 @@
 <body>
   <div class="wrap">
 
-    <!-- Branding header with your images -->
     <div class="brand">
-      <img class="banner""
-        src=
+      <img
+        class="banner"
+        alt="Westbrook Secondary School banner"
+        src="https://media.discordapp.net/attachments/1478937429946925257/1479946762218111099/Screenshot_2026-03-07_203727.png?ex=69ade354&is=69ac91d4&hm=79a3dc82d29d18467826d12db70d6ad6b5b354ecbbed7b09168216083c41a15d&=&format=webp&quality=lossless&width=940&height=360"
       />
       <div class="brandBar">
-        <img class="thumb" alt=""
+        <img
+          class="thumb"
+          alt="School logo"
           src="https://media.discordapp.net/attachments/1478937429946925257/1479946762218111099/Screenshot_2026-03-07_203727.png?ex=69ade354&is=69ac91d4&hm=79a3dc82d29d18467826d12db70d6ad6b5b354ecbbed7b09168216083c41a15d&=&format=webp&quality=lossless&width=470&height=360"
         />
         <div class="titleBlock">
@@ -218,7 +223,6 @@
       </div>
     </div>
 
-    <!-- Form card -->
     <div class="card">
       <div class="cardHead">
         <h2>Submit an Appeal</h2>
@@ -280,8 +284,11 @@
 
   <script>
     // === CONFIG ===
-    const WEBHOOK_URL = "https://discord.com/api/webhooks/1479947832357158992/d58IEcSFf-2C68Edg7_nDho-sOjj-1A1aCYZI5_Y9Xw6cju-qrKGaO-M8Egs03QDaYHR_";
-    const PING_ROLE_ID = "<@&1479946861816053901>";
+    // IMPORTANT:
+    // Do NOT keep a real Discord webhook URL in frontend code.
+    // Put it behind your own backend/proxy instead.
+    const WEBHOOK_URL = "PASTE_YOUR_WEBHOOK_URL_HERE";
+    const PING_ROLE_ID = "1479946861816053901"; // raw role ID only
 
     const form = document.getElementById("appealForm");
     const sendBtn = document.getElementById("sendBtn");
@@ -294,6 +301,7 @@
       statusOk.textContent = msg || "✅ Appeal sent successfully.";
       statusOk.style.display = "block";
     }
+
     function showErr(msg){
       statusOk.style.display = "none";
       statusErr.textContent = msg || "❌ Failed to send. Please try again or contact staff.";
@@ -317,8 +325,13 @@
       const reason = document.getElementById("reason").value.trim();
       const who = document.getElementById("who").value.trim();
 
-      if(!/^\d{15,25}$/.test(discordId)){
+      if (!/^\d{15,25}$/.test(discordId)) {
         showErr("❌ Discord ID must be numbers only (usually 17–19 digits).");
+        return;
+      }
+
+      if (!WEBHOOK_URL || WEBHOOK_URL === "PASTE_YOUR_WEBHOOK_URL_HERE") {
+        showErr("❌ Webhook URL is not configured.");
         return;
       }
 
@@ -327,7 +340,6 @@
 
       const submittedAt = new Date().toISOString();
 
-      // Webhook payload (adds role ping via `content`)
       const payload = {
         content: `<@&${PING_ROLE_ID}>`,
         username: "UKWL Appeals",
@@ -339,7 +351,7 @@
           {
             title: "New Appeal Submitted",
             description: "A user has submitted an appeal via the website form.",
-            color: 0x60a5fa,
+            color: 6338058,
             fields: [
               { name: "Discord Username", value: username || "N/A", inline: true },
               { name: "Discord ID", value: discordId || "N/A", inline: true },
@@ -347,7 +359,9 @@
               { name: "Who gave it?", value: who || "N/A", inline: true },
               {
                 name: "Reason",
-                value: reason ? (reason.length > 1024 ? reason.slice(0, 1021) + "..." : reason) : "N/A",
+                value: reason
+                  ? (reason.length > 1024 ? reason.slice(0, 1021) + "..." : reason)
+                  : "N/A",
                 inline: false
               }
             ],
@@ -357,21 +371,23 @@
         ]
       };
 
-      try{
+      try {
         const res = await fetch(WEBHOOK_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
 
-        if(res.ok){
+        if (res.ok) {
           showOk("✅ Appeal sent successfully. You may now close this page.");
           form.reset();
         } else {
-          showErr(`❌ Failed to send (HTTP ${res.status}).`);
+          const text = await res.text().catch(() => "");
+          showErr(`❌ Failed to send (HTTP ${res.status})${text ? `: ${text}` : "."}`);
         }
       } catch (err) {
-        showErr("❌ Failed to send (network error).");
+        showErr("❌ Failed to send (network/CORS error).");
+        console.error(err);
       } finally {
         sendBtn.disabled = false;
         sendBtn.textContent = "Send Appeal";

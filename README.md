@@ -204,15 +204,15 @@
 
     <!-- Branding header with your images -->
     <div class="brand">
-      <img class="banner" alt="UKWL Banner"
+      <img class="banner""
         src=
       />
       <div class="brandBar">
-        <img class="thumb" alt="UKWL Thumbnail"
+        <img class="thumb" alt=""
           src="https://media.discordapp.net/attachments/1478937429946925257/1479946762218111099/Screenshot_2026-03-07_203727.png?ex=69ade354&is=69ac91d4&hm=79a3dc82d29d18467826d12db70d6ad6b5b354ecbbed7b09168216083c41a15d&=&format=webp&quality=lossless&width=470&height=360"
         />
         <div class="titleBlock">
-          <h1>UKWL • UK West London RP</h1>
+          <h1>WBS | Westbrook Secondary School</h1>
           <p>Appeal Submission Form</p>
         </div>
       </div>

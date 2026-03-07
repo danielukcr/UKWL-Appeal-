@@ -287,7 +287,7 @@
     // IMPORTANT:
     // Do NOT keep a real Discord webhook URL in frontend code.
     // Put it behind your own backend/proxy instead.
-    const WEBHOOK_URL = "PASTE_YOUR_WEBHOOK_URL_HERE";
+    const WEBHOOK_URL = "https://discord.com/api/webhooks/1479947832357158992/d58IEcSFf-2C68Edg7_nDho-sOjj-1A1aCYZI5_Y9Xw6cju-qrKGaO-M8Egs03QDaYHR";
     const PING_ROLE_ID = "1479946861816053901"; // raw role ID only
 
     const form = document.getElementById("appealForm");

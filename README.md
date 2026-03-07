@@ -205,11 +205,11 @@
     <!-- Branding header with your images -->
     <div class="brand">
       <img class="banner" alt="UKWL Banner"
-        src="https://media.discordapp.net/attachments/1372809054027644969/1477563760053977110/Screenshot_2026-03-01_071019-removebg-preview.png?ex=69a9d53c&is=69a883bc&hm=2181f8926889629296f7f6dc5e65e3f53f3978baff233c6dad3ffb768fdf4224&=&format=webp&quality=lossless&width=671&height=378"
+        src=
       />
       <div class="brandBar">
         <img class="thumb" alt="UKWL Thumbnail"
-          src="https://media.discordapp.net/attachments/1372809054027644969/1477558796481073304/Untitled_design_2.png?ex=69a9d09c&is=69a87f1c&hm=40112504c55e39ae8a3344acce769f6759b3dedd38982e64402da7c6af12107a&=&format=webp&quality=lossless&width=1857&height=53"
+          src="https://media.discordapp.net/attachments/1478937429946925257/1479946762218111099/Screenshot_2026-03-07_203727.png?ex=69ade354&is=69ac91d4&hm=79a3dc82d29d18467826d12db70d6ad6b5b354ecbbed7b09168216083c41a15d&=&format=webp&quality=lossless&width=470&height=360"
         />
         <div class="titleBlock">
           <h1>UKWL • UK West London RP</h1>
@@ -280,8 +280,8 @@
 
   <script>
     // === CONFIG ===
-    const WEBHOOK_URL = "https://discord.com/api/webhooks/1478886275514761307/bTr9yfDxa8CE5gICErzYqujGPEonFbz1B4MMjQEYUfnwJzIn2gW-mHjg5Z1yWbo8nRp_";
-    const PING_ROLE_ID = "1478881911412883557";
+    const WEBHOOK_URL = "https://discord.com/api/webhooks/1479947832357158992/d58IEcSFf-2C68Edg7_nDho-sOjj-1A1aCYZI5_Y9Xw6cju-qrKGaO-M8Egs03QDaYHR";
+    const PING_ROLE_ID = "<@&1479946861816053901>";
 
     const form = document.getElementById("appealForm");
     const sendBtn = document.getElementById("sendBtn");
